@@ -28,6 +28,4 @@ jobs:
         with:
           path: Pages
       - id: deployment
-      - uses: actions/upload-pages-artifact@v3
-        with:
-          path: Pages/docs
+        uses: actions/deploy-pages@v4
