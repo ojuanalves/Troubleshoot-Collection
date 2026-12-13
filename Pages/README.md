@@ -4,36 +4,25 @@ Guia de comandos FortiOS para troubleshooting do dia a dia. Site estático, sem 
 
 ## Publicar
 
-```bash
-cd fortios-cli-guide
-git remote add origin https://github.com/<usuario>/<repo>.git
-git push -u origin main
-```
+O site é **um único arquivo**: `Pages/docs/index.html` (CSS, JS, ícones e busca embutidos).
+O workflow `.github/workflows/deploy-pages.yml` publica a pasta `Pages/docs` a cada push na `main`
+(Settings → Pages → Source: **GitHub Actions**).
 
-O pacote já vem com o repositório Git criado e o primeiro commit feito.
-
-No GitHub: **Settings → Pages → Build and deployment → Deploy from a branch → `main` / `/docs` → Save**.
-
-O site fica em `https://<usuario>.github.io/<repo>/`. Também abre direto do disco (`docs/index.html`).
-
-> Repositório privado precisa de plano pago do GitHub para usar Pages. No plano free, o repositório tem que ser público.
+Para editar por fora: baixe `Pages/docs/index.html`, altere e suba o arquivo de volta no mesmo caminho.
 
 ## Estrutura
 
 ```
-docs/                       ← publicado pelo Pages (gerado, não editar à mão)
-  index.html                Visão geral, régua de impacto, cards por categoria
-  cli/<categoria>.html      Uma página por categoria (23)
-  404.html  .nojekyll
-  assets/                   CSS, JS, índice de busca e ícones
+docs/index.html             ← publicado pelo Pages (arquivo único, gerado)
 build/
   content.py                ← TODO o conteúdo
-  build.py                  Gera docs/ a partir de content.py
+  build_single.py           Gera docs/index.html (arquivo único)
+  build.py                  Gera a versão multi-página (opcional)
   assets/                   Fonte do CSS/JS
   icons/                    Ícones usados (Fortinet Icon Library, versão white)
-.github/workflows/
-  rebuild-docs.yml          Regera docs/ sozinho quando build/ muda
 ```
+
+Regenerar o arquivo único: `python3 Pages/build/build_single.py`
 
 ## Editar conteúdo
 
